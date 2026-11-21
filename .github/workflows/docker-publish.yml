@@ -11,14 +11,7 @@ name: ci / docker publish
 # Registry: ghcr.io/<owner>/<repo>.
 
 on:
-  push:
-    branches: [dev, main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'website/**'
-      - 'assets/branding/**'
-      - '.github/ISSUE_TEMPLATE/**'
+  workflow_dispatch:
 
 concurrency:
   group: docker-publish-${{ github.ref }}
